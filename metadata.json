@@ -1,0 +1,6 @@
+{
+  "name": "The Whistle-Giver — Interactive Digital Translation",
+  "description": "An interactive electronic literature and experimental translation apparatus documenting the multilingual relay survival and censorship entropy of 'The Whistle-Giver' (2020).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

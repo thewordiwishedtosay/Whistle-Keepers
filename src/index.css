@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --palimpsest-void: #000000;
+    --ink-ivory: #e8e2d5;
+    --ink-moonlight: #b8cbe0;
+    --ink-cinnabar: #d46a5a;
+    --ink-ochre: #c79f63;
+    --ink-phosphor: #7da4d8;
+    --ink-sage: #8fb096;
+    --ink-ash: #a69f93;
+  }
+
+  html {
+    background-color: #000000;
+    color: var(--ink-ivory);
+    scroll-behavior: smooth;
+    font-family: "Baskerville", "Libre Baskerville", Georgia, "Noto Serif SC", "Noto Serif TC", serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #000000;
+    color: var(--ink-ivory);
+    overflow-x: hidden;
+  }
+}
+
+/* Pure pitch-black night parchment canvas */
+.dark-palimpsest-canvas {
+  background-color: #000000;
+}
+
+/*
+ * Full-viewport pure pitch-black veil with a soft, feathered circular cursor spotlight.
+ * Driven at 60 FPS via CSS variables (--spotlight-x, --spotlight-y, --spotlight-r) updated in rAF.
+ * Center retains a whisper-soft veil (0.14 alpha) so revealed text always glows softly & translucently.
+ */
+.palimpsest-black-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle var(--spotlight-r, 0px) at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.38) 38%,
+    rgba(0, 0, 0, 0.78) 70%,
+    rgba(0, 0, 0, 0.96) 90%,
+    #000000 100%
+  );
+  will-change: background-image;
+}
+
+/* Typography families per linguistic script */
+.font-manuscript-cjk {
+  font-family: "Baskerville", "Libre Baskerville", Georgia, "Noto Serif SC", "Noto Serif TC", "Songti SC", serif;
+  letter-spacing: 0.02em;
+}
+
+.font-manuscript-latin {
+  font-family: "Baskerville", "Libre Baskerville", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.005em;
+}
+
+.font-manuscript-ko {
+  font-family: "Noto Serif KR", "Baskerville", Georgia, serif;
+  letter-spacing: -0.004em;
+}
+
+.font-manuscript-hebrew {
+  font-family: "Noto Serif Hebrew", "Baskerville", Georgia, serif;
+  letter-spacing: 0.005em;
+}
+
+.font-manuscript-devanagari {
+  font-family: "Noto Serif Devanagari", "Baskerville", Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.font-manuscript-runic {
+  font-family: "Noto Sans Runic", "Segoe UI Historic", "Baskerville", serif;
+  letter-spacing: 0.08em;
+}
+
+.font-manuscript-cipher {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-archival-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@keyframes titleMorphIn {
+  0% {
+    opacity: 0;
+    filter: blur(2.5px);
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.title-morph-in {
+  animation: titleMorphIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Luminous antique-manuscript inks designed to emerge softly from pure black */
+.ink-ivory {
+  color: #e8e2d5;
+}
+
+.ink-moonlight {
+  color: #b8cbe0;
+}
+
+.ink-cinnabar {
+  color: #d46a5a;
+}
+
+.ink-ochre {
+  color: #c79f63;
+}
+
+.ink-phosphor {
+  color: #7da4d8;
+}
+
+.ink-sage {
+  color: #8fb096;
+}
+
+.ink-ash {
+  color: #a69f93;
+}
+
+/* Continuous scroll performance optimization for 77 full-length passages */
+.palimpsest-passage {
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
+}
+
+/*
+ * Silky 2.2s uninterrupted ink-dissolve for the Chinese source text.
+ * Pure CSS transition (never overridden by a keyframe animation) so opacity glides
+ * effortlessly from luminous ivory down to 0 with zero snap or seam.
+ */
+.zh-ink-dissolve {
+  transition:
+    opacity 2200ms cubic-bezier(0.22, 0.08, 0.2, 1),
+    filter 2200ms cubic-bezier(0.22, 0.08, 0.2, 1);
+  will-change: opacity, filter;
+}
+
+/* Misty, unhurried emergence for each accumulated translucent translation layer */
+@keyframes palimpsestLayerReveal {
+  0% {
+    opacity: 0;
+    filter: blur(3.5px);
+  }
+  100% {
+    opacity: var(--layer-opacity, 0.74);
+    filter: blur(0px);
+  }
+}
+
+.palimpsest-armor-layer {
+  position: absolute;
+  inset: 8px 12px;
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+  opacity: var(--layer-opacity, 0.74);
+  transition:
+    opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: palimpsestLayerReveal var(--reveal-duration, 1250ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  will-change: opacity, transform, filter;
+}
+
+/* Hide scrollbars on horizontal filter rails inside hidden archive modal */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Whisper-dark scrollbar matching pure pitch-black void */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 226, 213, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 226, 213, 0.25);
+}
+
+@keyframes archiveQuoteReveal {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.archive-quote-reveal {
+  animation: archiveQuoteReveal 1500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  will-change: opacity, filter, transform;
+}
+
+@keyframes archiveLangFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(2.5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+.archive-lang-fade {
+  animation: archiveLangFadeIn 1100ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  will-change: opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .title-morph-in,
+  .archive-quote-reveal,
+  .archive-lang-fade {
+    animation: none;
+  }
+  .zh-ink-dissolve {
+    transition: opacity 400ms linear;
+  }
+  .palimpsest-armor-layer {
+    animation: none;
+    transition: opacity 400ms linear;
+  }
+}
